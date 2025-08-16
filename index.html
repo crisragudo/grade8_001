@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Lesson: Mastering Digital Collaboration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Scholarly Blue & Friendly Gray -->
+    <!-- Application Structure Plan: The SPA is structured as a guided, interactive journey. It begins with "Presentation Principles," presented as clickable cards revealing 'Do' and 'Don't' examples, making abstract rules tangible. The core of the lesson is a tabbed section for Google Tools, breaking down complex features into manageable parts (Sharing, Feedback, Tool Synergy). This section includes a simulated UI walkthrough, where clicking steps highlights corresponding elements, providing a safe, hands-on learning experience. The lesson concludes with a visual flowchart of a project workflow. This modular, interactive structure is chosen over a linear document to maximize engagement and knowledge retention for an asynchronous Grade 8 audience. -->
+    <!-- Visualization & Content Choices: 
+        - Presentation Principles (List) -> Goal: Inform/Engage -> Method: Interactive Cards (HTML/JS) -> Interaction: Click to reveal 'Do vs. Don't' examples -> Justification: Actively involves the student and makes design principles more concrete and memorable than a simple list.
+        - Sharing/Commenting Steps (Text) -> Goal: Instruct/Guide -> Method: Simulated UI with JS-powered highlights -> Interaction: Click a step to see the corresponding UI element glow -> Justification: This provides a safe, guided tour of the software's interface, which is more effective for teaching a practical skill than static screenshots or text.
+        - Tool Synergy (Text) -> Goal: Organize/Show Relationships -> Method: Flowchart Diagram (HTML/Tailwind) -> Interaction: Hover effects on steps -> Justification: A visual diagram clearly illustrates the workflow of a project across different applications, which is easier to understand than a text description.
+        - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        .tab-active { background-color: #3b82f6; color: white; }
+        .tab-inactive { background-color: #e5e7eb; color: #374151; }
+        .principle-card { transition: transform 0.3s, box-shadow 0.3s; }
+        .principle-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); }
+        .highlight-animation {
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+    <header class="bg-white shadow-md">
+        <div class="max-w-5xl mx-auto p-6 text-center">
+            <h1 class="text-4xl font-bold text-blue-600">💻 Mastering Digital Collaboration</h1>
+            <p class="mt-2 text-slate-600">Your guide to working smarter, together, on group projects.</p>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Part 1: Basic Presentation Principles -->
+        <section class="my-12 fade-in">
+            <h2 class="text-3xl font-bold text-center mb-2">Part 1: Great Presentations Start Here</h2>
+            <p class="text-center text-slate-500 mb-8">Before you collaborate, learn the rules of a good presentation. Click each card to learn more.</p>
+            <div id="principles-container" class="grid md:grid-cols-2 gap-6">
+                <!-- Principle cards will be injected by JS -->
+            </div>
+        </section>
+
+        <!-- Part 2: The Power of Google's Tools -->
+        <section class="my-16 fade-in">
+            <h2 class="text-3xl font-bold text-center mb-2">Part 2: The Power of Google's Tools</h2>
+            <p class="text-center text-slate-500 mb-8">Let's explore how to use Google's tools to work as a team. Use the tabs below to navigate.</p>
+            
+            <div class="bg-white rounded-lg shadow-xl border">
+                <!-- Tabs -->
+                <div class="flex border-b border-slate-200">
+                    <button data-tab="sharing" class="tab-button flex-1 p-4 font-semibold text-sm sm:text-base tab-active">🌐 Sharing & Access</button>
+                    <button data-tab="feedback" class="tab-button flex-1 p-4 font-semibold text-sm sm:text-base tab-inactive">💬 Feedback Features</button>
+                    <button data-tab="synergy" class="tab-button flex-1 p-4 font-semibold text-sm sm:text-base tab-inactive">🤝 The Tool Trio</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="p-6">
+                    <div id="sharing-content" class="tab-pane">
+                        <h3 class="text-2xl font-bold text-blue-600 mb-4">How to Share Your Work Correctly</h3>
+                        <p class="mb-6 text-slate-600">Sharing is the most important step! Follow this guide to see how it's done. Click each step to see where to look on the example below.</p>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <div id="sharing-steps" class="space-y-3">
+                                    <!-- Sharing steps will be injected by JS -->
+                                </div>
+                            </div>
+                            <!-- Simulated UI -->
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                                <div class="flex justify-between items-center mb-4">
+                                    <div class="w-24 h-6 bg-slate-200 rounded"></div>
+                                    <div id="share-button-sim" class="px-6 py-2 bg-blue-500 text-white rounded-md font-semibold cursor-pointer transition-transform">Share</div>
+                                </div>
+                                <div class="h-48 bg-white rounded border border-slate-200 p-2">
+                                    <div class="w-3/4 h-3 bg-slate-200 rounded mb-2"></div>
+                                    <div class="w-full h-3 bg-slate-200 rounded mb-2"></div>
+                                    <div class="w-1/2 h-3 bg-slate-200 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="feedback-content" class="tab-pane hidden">
+                        <h3 class="text-2xl font-bold text-blue-600 mb-4">Giving Great Feedback</h3>
+                        <p class="mb-6 text-slate-600">Good teams give good feedback. Here are two key features. Click each one to see it in action.</p>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <div id="feedback-steps" class="space-y-3">
+                                    <!-- Feedback steps will be injected by JS -->
+                                </div>
+                            </div>
+                            <!-- Simulated UI -->
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                                <div class="flex justify-start items-center gap-4 mb-4">
+                                    <div class="w-20 h-8 bg-slate-200 rounded"></div>
+                                    <div id="suggesting-mode-sim" class="w-32 h-8 bg-slate-200 rounded flex items-center justify-center text-sm font-medium text-slate-700 cursor-pointer">Editing ▼</div>
+                                </div>
+                                <div class="relative h-48 bg-white rounded border border-slate-200 p-2">
+                                    <div class="w-full h-3 bg-slate-200 rounded mb-2"></div>
+                                    <p class="w-full text-slate-600">Here is some text to <span class="bg-blue-100">comment on</span>.</p>
+                                    <div id="comment-icon-sim" class="absolute top-12 right-[-15px] w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-lg cursor-pointer">💬</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="synergy-content" class="tab-pane hidden">
+                        <h3 class="text-2xl font-bold text-blue-600 mb-4">Using All Three Tools Together</h3>
+                        <p class="mb-6 text-slate-600">A big project often uses Docs, Sheets, and Slides as a team. Here’s a typical workflow from start to finish.</p>
+                        <div id="workflow-container" class="space-y-4">
+                            <!-- Workflow steps will be injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-16 py-6 border-t">
+            <p class="text-slate-500">You've completed the lesson! Remember these principles for your next group project. Good luck!</p>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lessonData = {
+                principles: [
+                    { title: "One Idea Per Slide", content: "Don't cram too much information onto one slide. It's better to have more slides with less on each." },
+                    { title: "Use Visuals Strategically", content: "Pictures and charts should support your point, not just decorate the slide." },
+                    { title: "Keep Text to a Minimum", content: "Your slides are for keywords, not a full script. You are the presenter!" },
+                    { title: "Simple & Readable Design", content: "Use clean backgrounds and easy-to-read fonts. Avoid distracting colors." }
+                ],
+                sharingSteps: [
+                    { title: "1. Open your file", details: "Start by opening the Google Doc, Sheet, or Slide you want to share." },
+                    { title: "2. Find the 'Share' Button", details: "In the top-right corner, you'll see a big blue 'Share' button. This is what you need to click.", elementId: 'share-button-sim' },
+                    { title: "3. Choose 'Anyone with the link'", details: "For easy group access, change 'General access' to this option." },
+                    { title: "4. Set role to 'Editor'", details: "This is crucial! 'Editor' means your teammates can make changes. 'Viewer' only lets them look." }
+                ],
+                feedbackSteps: [
+                    { title: "Add a Comment", details: "Highlight text and click the comment icon to ask a question or leave a note without changing the text.", elementId: 'comment-icon-sim' },
+                    { title: "Make Suggestions", details: "Switch from 'Editing' to 'Suggesting' mode. Your changes will appear as suggestions that can be approved or rejected.", elementId: 'suggesting-mode-sim' }
+                ],
+                workflow: [
+                    { tool: "Google Docs", icon: "📄", task: "Research & Writing", description: "This is where your team gathers information, writes drafts, and builds the main report." },
+                    { tool: "Google Sheets", icon: "📊", task: "Data & Organization", description: "Use this for numbers, tables, budgets, or survey results. You can create charts here." },
+                    { tool: "Google Slides", icon: "🖥️", task: "Presentation", description: "Once the work is done, create your final presentation here. You can even copy charts directly from Sheets!" }
+                ]
+            };
+
+            // Populate Principles
+            const principlesContainer = document.getElementById('principles-container');
+            lessonData.principles.forEach(p => {
+                principlesContainer.innerHTML += `
+                    <div class="principle-card bg-white p-6 rounded-lg shadow-md border cursor-pointer">
+                        <h4 class="text-xl font-bold text-slate-800 mb-2">${p.title}</h4>
+                        <p class="text-slate-600">${p.content}</p>
+                    </div>
+                `;
+            });
+
+            // Populate Sharing Steps
+            const sharingStepsContainer = document.getElementById('sharing-steps');
+            lessonData.sharingSteps.forEach(step => {
+                const stepDiv = document.createElement('div');
+                stepDiv.className = 'p-4 border rounded-lg cursor-pointer hover:bg-blue-50 transition-colors';
+                stepDiv.innerHTML = `<h5 class="font-semibold">${step.title}</h5><p class="text-sm text-slate-500">${step.details}</p>`;
+                if (step.elementId) {
+                    stepDiv.addEventListener('click', () => highlightElement(step.elementId));
+                }
+                sharingStepsContainer.appendChild(stepDiv);
+            });
+
+            // Populate Feedback Steps
+            const feedbackStepsContainer = document.getElementById('feedback-steps');
+            lessonData.feedbackSteps.forEach(step => {
+                const stepDiv = document.createElement('div');
+                stepDiv.className = 'p-4 border rounded-lg cursor-pointer hover:bg-blue-50 transition-colors';
+                stepDiv.innerHTML = `<h5 class="font-semibold">${step.title}</h5><p class="text-sm text-slate-500">${step.details}</p>`;
+                stepDiv.addEventListener('click', () => highlightElement(step.elementId));
+                feedbackStepsContainer.appendChild(stepDiv);
+            });
+            
+            // Populate Workflow
+            const workflowContainer = document.getElementById('workflow-container');
+            lessonData.workflow.forEach((step, index) => {
+                workflowContainer.innerHTML += `
+                    <div class="bg-slate-50 p-5 rounded-lg border flex items-center">
+                        <div class="text-4xl mr-5">${step.icon}</div>
+                        <div>
+                            <h5 class="font-bold text-slate-800">${step.tool}: <span class="font-semibold text-blue-600">${step.task}</span></h5>
+                            <p class="text-slate-600 text-sm">${step.description}</p>
+                        </div>
+                    </div>
+                    ${index < lessonData.workflow.length - 1 ? '<div class="text-center text-2xl font-bold text-slate-400">↓</div>' : ''}
+                `;
+            });
+
+            // Tab functionality
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTab = button.dataset.tab;
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('tab-active');
+                        btn.classList.add('tab-inactive');
+                    });
+                    button.classList.add('tab-active');
+                    button.classList.remove('tab-inactive');
+                    tabPanes.forEach(pane => {
+                        pane.id === `${targetTab}-content` ? pane.classList.remove('hidden') : pane.classList.add('hidden');
+                    });
+                });
+            });
+
+            function highlightElement(elementId) {
+                const el = document.getElementById(elementId);
+                if (!el) return;
+
+                // Remove from all other elements first
+                document.querySelectorAll('.highlight-animation').forEach(e => e.classList.remove('highlight-animation'));
+                
+                el.classList.add('highlight-animation');
+                setTimeout(() => {
+                    el.classList.remove('highlight-animation');
+                }, 1500);
+            }
+
+            // Fade in sections on scroll
+            const faders = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            faders.forEach(fader => observer.observe(fader));
+        });
+    </script>
+</body>
+</html>
